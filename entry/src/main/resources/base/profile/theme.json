@@ -1,0 +1,16 @@
+{
+  "system": {
+    "colorMode": "light"
+  },
+  "colors": {
+    "primary": "$color:brand_primary",
+    "primaryContent": "#FFFFFFFF",
+    "secondary": "$color:brand_secondary",
+    "secondaryContent": "#FFFFFFFF"
+  },
+  "fonts": {
+    "defaultSize": 16,
+    "weightRegular": 400,
+    "weightBold": 600
+  }
+}

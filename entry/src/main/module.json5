@@ -1,0 +1,36 @@
+{
+  "module": {
+    "name": "entry",
+    "type": "entry",
+    "description": "HarmonyOS Next ArkTS application entry module",
+    "deviceTypes": [
+      "phone"
+    ],
+    "mainAbility": "MainAbility",
+    "srcPath": "",
+    "abilities": [
+      {
+        "name": "MainAbility",
+        "srcEntry": "./ets/MainAbility/MainAbility.ts",
+        "description": "Main UI ability hosting check-in home page",
+        "icon": "$media:app_icon",
+        "label": "$string:app_name",
+        "startWindowIcon": "$media:app_icon",
+        "startWindowBackground": "$color:start_window_bg",
+        "visible": true,
+        "skills": [
+          {
+            "entities": ["entity.system.home"],
+            "actions": ["action.system.home"]
+          }
+        ],
+        "metadata": [
+          {
+            "name": "ArkUIType",
+            "value": "page"
+          }
+        ]
+      }
+    ]
+  }
+}

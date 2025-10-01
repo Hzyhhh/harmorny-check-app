@@ -1,0 +1,14 @@
+{
+  "apiType": "stage",
+  "buildOption": {
+    "apiVersion": "10",
+    "compatibleSdkVersion": "10",
+    "buildMode": "debug"
+  },
+  "modules": {
+    "entry": {
+      "main": "src/main",
+      "srcPath": "entry/src"
+    }
+  }
+}

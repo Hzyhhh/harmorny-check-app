@@ -1,0 +1,7 @@
+{
+  "pages": [
+    "pages/CheckInPage",
+    "pages/GiftPage",
+    "pages/AcceleratePage"
+  ]
+}
