@@ -27,7 +27,7 @@
   },
   "modules": [
     {
-      "name": "default",
+      "name": "entry",
       "srcPath": "./products/default",
       "targets": [
         {

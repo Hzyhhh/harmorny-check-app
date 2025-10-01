@@ -1,7 +1,24 @@
 {
-  "app_name": "打卡送礼",
-  "check_in_title": "完成 365 天打卡任务 白拿好礼",
-  "accelerate_cta": "去加速",
-  "gift_switch": "更换好礼",
-  "today_tasks": "今日打卡任务"
+    "string": [
+        {
+            "name": "app_name",
+            "value": "MyApplication"
+        },
+        {
+            "name": "check_in_title",
+            "value": "完成 365 天打卡任务 白拿好礼"
+        },
+        {
+            "name": "accelerate_cta",
+            "value": "去加速"
+        },
+        {
+            "name": "gift_switch",
+            "value": "更换好礼"
+        },
+        {
+            "name": "today_tasks",
+            "value": "今日打卡任务"
+        }
+    ]
 }

@@ -1,10 +1,36 @@
 {
-  "start_window_bg": "#FFFFFFFF",
-  "brand_primary": "#12C79B",
-  "brand_secondary": "#FFB000",
-  "text_primary": "#292929",
-  "text_secondary": "#707070",
-  "surface": "#F9F9F9",
-  "accent_green": "#00D27A",
-  "accent_orange": "#FF7F50"
+  "color": [
+    {
+      "name": "start_window_bg",
+      "value": "#FFFFFFFF"
+    },
+    {
+      "name": "brand_primary",
+      "value": "#12C79B"
+    },
+    {
+      "name": "brand_secondary",
+      "value": "#FFB000"
+    },
+    {
+      "name": "text_primary",
+      "value": "#292929"
+    },
+    {
+      "name": "text_secondary",
+      "value": "#707070"
+    },
+    {
+      "name": "surface",
+      "value": "#F9F9F9"
+    },
+    {
+      "name": "accent_green",
+      "value": "#00D27A"
+    },
+    {
+      "name": "accent_orange",
+      "value": "#FF7F50"
+    }
+  ]
 }

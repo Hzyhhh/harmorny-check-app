@@ -1,12 +1,4 @@
-export interface TaskItem {
-  id: string;
-  title: string;
-  subtitle: string;
-  icon: string;
-  progressText: string;
-  completed: boolean;
-  rewardText: string;
-}
+import {TaskItem} from '../types'
 
 export interface TaskListSectionProps {
   title: string;
@@ -16,9 +8,9 @@ export interface TaskListSectionProps {
 
 @Component
 export struct TaskListSection {
-  private title: string;
-  private tasks: TaskItem[];
-  private onTaskTap: (task: TaskItem) => void;
+  @Prop title: string ;
+  @Prop tasks: TaskItem[] ;
+  @Prop onTaskTap: (task: TaskItem) => void ;
 
   build() {
     Column({ space: 12 }) {
@@ -45,8 +37,8 @@ interface TaskRowProps {
 
 @Component
 struct TaskRow {
-  private task: TaskItem;
-  private onTap: (task: TaskItem) => void;
+  @Prop task: TaskItem ;
+  @Prop onTap: (task: TaskItem) => void;
 
   build() {
     Row() {
@@ -73,7 +65,7 @@ struct TaskRow {
           .fontSize(12)
           .fontColor('#12C79B');
       }
-      .flex({ grow: 1 });
+      // .flex({ grow: 1 });
 
       Column({ space: 6 }) {
         Text(this.task.progressText)

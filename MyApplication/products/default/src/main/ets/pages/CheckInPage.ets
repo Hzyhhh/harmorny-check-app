@@ -4,7 +4,8 @@ import preferences from '@ohos.data.preferences';
 import common from '@ohos.app.ability.common';
 import { ProgressCard } from '../ui/ProgressCard';
 import { AccelerateBanner } from '../ui/AccelerateBanner';
-import { TaskListSection, TaskItem } from '../ui/TaskListSection';
+import { TaskListSection } from '../ui/TaskListSection';
+import { TaskItem } from '../types'
 import { GiftModel } from '../viewmodel/GiftModel';
 import { TaskModel } from '../viewmodel/TaskModel';
 import { ProgressModel } from '../viewmodel/ProgressModel';
@@ -22,11 +23,11 @@ struct CheckInPage {
 
   private async loadFromCache(): Promise<void> {
     try {
-      const ctx: common.UIAbilityContext = getContext(this) as unknown as common.UIAbilityContext;
+      const ctx: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
       const prefs = await preferences.getPreferences(ctx, PREFS_NAME);
-      const cachedProgress = prefs.getSync('progress');
-      const cachedGift = prefs.getSync('gift');
-      const cachedTasks = prefs.getSync('tasks');
+      const cachedProgress = prefs.getSync('progress', '');
+      const cachedGift = prefs.getSync('gift', '');
+      const cachedTasks = prefs.getSync('tasks', '');
       if (cachedProgress) {
         this.progressModel = ProgressModel.fromObject(JSON.parse(cachedProgress as string));
       }
@@ -43,7 +44,7 @@ struct CheckInPage {
 
   private async persistToCache(): Promise<void> {
     try {
-      const ctx: common.UIAbilityContext = getContext(this) as unknown as common.UIAbilityContext;
+      const ctx: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
       const prefs = await preferences.getPreferences(ctx, PREFS_NAME);
       prefs.put('progress', JSON.stringify(this.progressModel.toObject()));
       prefs.put('gift', JSON.stringify(this.giftModel.toObject()));
@@ -88,7 +89,7 @@ struct CheckInPage {
         await this.persistToCache();
         prompt.showToast({ message: '打卡成功，坚持就是胜利！', duration: 2000 });
       })
-      .catch(error => {
+      .catch((error: Error) => {
         prompt.showToast({ message: '打卡失败，请重试', duration: 2000 });
         console.error(`[CheckInPage] Check-in failed: ${JSON.stringify(error)}`);
       });
@@ -105,15 +106,16 @@ struct CheckInPage {
   private onTaskTapped(task: TaskItem): void {
     this.taskModel.handleTaskTap(task)
       .then(() => this.persistToCache())
-      .catch(error => console.error(`[CheckInPage] Task tap failed: ${JSON.stringify(error)}`));
+      .catch((error: Error) => console.error(`[CheckInPage] Task tap failed: ${JSON.stringify(error)}`));
   }
 
+  @Builder
   render(): void {
     Column() {
       if (this.loading) {
         Row() {
           Progress({ value: 50, total: 100 })
-            .style({ strokeWidth: 4, color: '#12C79B' })
+            .style({ strokeWidth: 4 })
             .width(48)
             .height(48);
         }
@@ -124,35 +126,44 @@ struct CheckInPage {
           Column({ space: 16 }) {
             ProgressCard({
               progress: this.progressModel.snapshot,
-            onCheckIn: () => this.onCheckIn(),
-            onGiftTap: () => this.navigateToGift()
-          });
+              onCheckIn: () => this.onCheckIn(),
+              onGiftTap: () => this.navigateToGift()
+            });
 
-          AccelerateBanner({
-            message: '换短周期商品 最快 1 天后白拿',
-            buttonLabel: $r('app.string.accelerate_cta'),
-            onTap: () => this.navigateToAccelerate()
-          });
+            AccelerateBanner({
+              message: '换短周期商品 最快 1 天后白拿',
+              buttonLabel: `$r('app.string.accelerate_cta')`,
+              onTap: () => this.navigateToAccelerate()
+            });
 
-          TaskListSection({
-            title: `${$r('app.string.today_tasks')} ${this.taskModel.completedCount}/${this.taskModel.totalCount}`,
-            tasks: this.taskModel.tasks,
-            onTaskTap: (task: TaskItem) => this.onTaskTapped(task)
-          });
+            TaskListSection({
+              title: `${$r('app.string.today_tasks')} ${this.taskModel.completedCount}/${this.taskModel.totalCount}`,
+              tasks: this.taskModel.tasks,
+              onTaskTap: (task: TaskItem) => this.onTaskTapped(task)
+            });
 
-          if (this.lastSyncLabel) {
-            Text(this.lastSyncLabel)
-              .fontSize(12)
-              .fontColor('#8C8C8C')
-              .padding({ bottom: 32, left: 16, right: 16 });
+            if (this.lastSyncLabel) {
+              Text(this.lastSyncLabel)
+                .fontSize(12)
+                .fontColor('#8C8C8C')
+                .padding({ bottom: 32, left: 16, right: 16 });
+            }
           }
+          .width('100%')
+          .padding({
+            left: 16,
+            right: 16,
+            top: 12,
+            bottom: 24
+          })
+          .backgroundColor('#F5F7FA');
         }
-        .width('100%')
-        .padding({ left: 16, right: 16, top: 12, bottom: 24 });
-        .backgroundColor('#F5F7FA');
       }
     }
     .height('100%')
-    .backgroundColor('#F5F7FA');
+    .backgroundColor('#F5F7FA')
+  }
+
+  build() {
   }
 }

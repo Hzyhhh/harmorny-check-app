@@ -1,8 +1,8 @@
-import AbilityStage from '@ohos.app.ability.StageAbility';
+import UIAbility from '@ohos.app.ability.UIAbility';
 import window from '@ohos.window';
 import { AppConfig } from '../config/AppConfig';
 
-export default class MainAbility extends AbilityStage {
+export default class MainAbility extends UIAbility {
   onCreate(): void {
     console.info('[MainAbility] onCreate');
     AppConfig.initialize();

@@ -6,8 +6,6 @@
     "deviceTypes": [
       "phone"
     ],
-    "mainAbility": "MainAbility",
-    "srcPath": "",
     "abilities": [
       {
         "name": "MainAbility",
@@ -31,6 +29,7 @@
           }
         ]
       }
-    ]
+    ],
+    "deliveryWithInstall":true
   }
 }

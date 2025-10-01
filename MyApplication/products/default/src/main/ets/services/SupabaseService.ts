@@ -1,7 +1,7 @@
 import http from '@ohos.net.http';
 import { ProgressSnapshot } from '../viewmodel/ProgressModel';
 import { SelectedGift } from '../viewmodel/GiftModel';
-import { TaskItem } from '../ui/TaskListSection';
+import {TaskItem} from '../types'
 
 interface SupabaseConfig {
   url: string;
@@ -106,7 +106,7 @@ export class SupabaseService {
       return MOCK_PROGRESS;
     }
     try {
-      const response = await this.request('/rest/v1/rpc/get_progress_snapshot', 'POST', {});
+      const response = await this.request('/rest/v1/rpc/get_progress_snapshot', http.RequestMethod.POST, {});
       return {
         giftName: response['gift_name'],
         daysPersisted: response['days_persisted'],
@@ -131,7 +131,7 @@ export class SupabaseService {
       return mock;
     }
     try {
-      const response = await this.request('/rest/v1/rpc/check_in_today', 'POST', {});
+      const response = await this.request('/rest/v1/rpc/check_in_today', http.RequestMethod.POST, {});
       return {
         giftName: response['gift_name'],
         daysPersisted: response['days_persisted'],
@@ -151,7 +151,7 @@ export class SupabaseService {
       return MOCK_GIFT;
     }
     try {
-      const response = await this.request('/rest/v1/user_gift_selection_view', 'GET');
+      const response = await this.request('/rest/v1/user_gift_selection_view', http.RequestMethod.GET);
       const record = Array.isArray(response) ? response[0] : response;
       return {
         id: record['gift_id'],
@@ -170,7 +170,7 @@ export class SupabaseService {
       return MOCK_TASKS;
     }
     try {
-      const response = await this.request('/rest/v1/rpc/get_today_tasks', 'POST', {});
+      const response = await this.request('/rest/v1/rpc/get_today_tasks', http.RequestMethod.POST, {});
       return (response as Array<Record<string, Object>>).map(item => ({
         id: item['task_key'] as string,
         title: item['title'] as string,
@@ -195,7 +195,7 @@ export class SupabaseService {
       return { ...fallback, completed: true };
     }
     try {
-      const response = await this.request('/rest/v1/rpc/trigger_task', 'POST', { task_key: taskId });
+      const response = await this.request('/rest/v1/rpc/trigger_task', http.RequestMethod.POST, { task_key: taskId });
       return {
         id: response['task_key'],
         title: response['title'],
@@ -211,7 +211,8 @@ export class SupabaseService {
     }
   }
 
-  private async request(path: string, method: http.RequestMethod = 'GET', body?: Record<string, Object>): Promise<any> {
+
+  private async request(path: string, method: http.RequestMethod = http.RequestMethod.GET, body?: Record<string, Object>): Promise<any> {
     if (!this.config) {
       throw new Error('Supabase config not initialized');
     }
