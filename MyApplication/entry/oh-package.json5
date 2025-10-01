@@ -1,9 +1,0 @@
-{
-  "name": "entry",
-  "version": "1.0.0",
-  "type": "module",
-  "symbol": "ets",
-  "description": "HarmonyOS Next ArkTS module for Check-In Rewards app",
-  "authors": ["HarmonyCheckinTeam"],
-  "license": "MIT"
-}

@@ -1,8 +1,10 @@
 {
-  "color": [
-    {
-      "name": "start_window_background",
-      "value": "#F1F3F5"
-    }
-  ]
+  "start_window_bg": "#FFFFFFFF",
+  "brand_primary": "#12C79B",
+  "brand_secondary": "#FFB000",
+  "text_primary": "#292929",
+  "text_secondary": "#707070",
+  "surface": "#F9F9F9",
+  "accent_green": "#00D27A",
+  "accent_orange": "#FF7F50"
 }
